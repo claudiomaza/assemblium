@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v0.11.0' }}
+  VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v0.10.1' }}
 
 jobs:
   linux-x64:
@@ -163,7 +163,7 @@ jobs:
       - name: Verify PE VERSIONINFO, TOTP vectors & zero-secret Authenticode dry-run
         shell: pwsh
         run: |
-          & scripts/windows-signing/test-signing.ps1 -BinaryPath .\assemblium.exe -ExpectedVersion "0.11.0.0"
+          & scripts/windows-signing/test-signing.ps1 -BinaryPath .\assemblium.exe -ExpectedVersion "0.10.1.0"
 
       - name: Run native Windows x64 smoke suite
         shell: pwsh
